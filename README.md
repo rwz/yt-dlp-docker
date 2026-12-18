@@ -16,6 +16,24 @@ On macOS, start Docker Desktop (or Colima) first.
 
 ## Install
 
+With [Homebrew](https://brew.sh) (macOS or Linux), one command installs both `yt-dlp` and
+`yt-dlp-scoped`:
+
+```sh
+brew install rwz/tap/yt-dlp-docker
+```
+
+Docker is still required and must be running (see [Requirements](#requirements)): the formula
+doesn't install it, and warns at install time if `docker` isn't on your `PATH`. It conflicts
+with Homebrew's own `yt-dlp` formula, since both install a `yt-dlp` command, so run
+`brew uninstall yt-dlp` first. `brew upgrade` updates the wrapper script; yt-dlp itself updates
+on every run (see [Updating](#updating)).
+
+Switching from a manual install? Delete `~/.local/bin/yt-dlp` and `~/.local/bin/yt-dlp-scoped`
+first, or whichever comes earlier on your `PATH` is the one that runs.
+
+### Without Homebrew
+
 The wrapper is a single executable script, [`shell/yt-dlp-docker.sh`](shell/yt-dlp-docker.sh).
 Put it on your `PATH` as `yt-dlp`. Because it is a real executable (not a shell function), it
 works identically from **any** shell and from scripts/cron — there is nothing to `source` and
@@ -32,7 +50,11 @@ ln -sf yt-dlp ~/.local/bin/yt-dlp-scoped
 ```
 
 Make sure `~/.local/bin` is on your `PATH` (most setups already do this; otherwise add
-`export PATH="$HOME/.local/bin:$PATH"` to your shell config). Then use it like normal:
+`export PATH="$HOME/.local/bin:$PATH"` to your shell config).
+
+### Usage
+
+However you installed it, use it like a local yt-dlp:
 
 ```sh
 yt-dlp https://www.youtube.com/watch?v=...
@@ -127,6 +149,18 @@ your Docker backend **Full Disk Access** in System Settings → Privacy & Securi
 
 `linux/amd64` and `linux/arm64`. Other arches are intentionally unsupported: Deno (required
 for YouTube) ships glibc Linux binaries only for x86_64 and aarch64 — there's no armv7 build.
+
+## Releasing
+
+The image needs no release: the `build` workflow publishes it daily and whenever the
+Dockerfile changes. Releases version only the wrapper script, for the Homebrew formula, so cut
+one when `shell/yt-dlp-docker.sh` changes:
+
+1. Tag the next [semver](https://semver.org) version: `gh release create vX.Y.Z --target main`.
+   A release triggers no image build.
+2. In [`rwz/homebrew-tap`](https://github.com/rwz/homebrew-tap), update `url` and `sha256` in
+   `Formula/yt-dlp-docker.rb`. The new checksum is
+   `curl -fsSL https://github.com/rwz/yt-dlp-docker/archive/refs/tags/vX.Y.Z.tar.gz | sha256sum`.
 
 ## License
 
