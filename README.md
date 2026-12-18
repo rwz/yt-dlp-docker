@@ -25,9 +25,10 @@ brew install rwz/tap/yt-dlp-docker
 
 Docker is still required and must be running (see [Requirements](#requirements)): the formula
 doesn't install it, and warns at install time if `docker` isn't on your `PATH`. It conflicts
-with Homebrew's own `yt-dlp` formula, since both install a `yt-dlp` command, so run
-`brew uninstall yt-dlp` first. `brew upgrade` updates the wrapper script; yt-dlp itself updates
-on every run (see [Updating](#updating)).
+with Homebrew's own `yt-dlp` formula, since both install a `yt-dlp` command: if that one is
+installed, run `brew unlink yt-dlp` first. Unlinking keeps it installed for formulae that need
+it, such as `mpv`, where `brew uninstall yt-dlp` would refuse. `brew upgrade` updates the
+wrapper script; yt-dlp itself updates on every run (see [Updating](#updating)).
 
 Switching from a manual install? Delete `~/.local/bin/yt-dlp` and `~/.local/bin/yt-dlp-scoped`
 first, or whichever comes earlier on your `PATH` is the one that runs.
