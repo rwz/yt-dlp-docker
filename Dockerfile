@@ -20,12 +20,12 @@ ENV PATH=/opt/venv/bin:$PATH
 #
 # Keep the two case arms on one line each in this exact shape — deno-update.yml
 # rewrites them by regex and fails loudly if the formatting drifts.
-ARG DENO_VERSION=v2.9.9
+ARG DENO_VERSION=v2.9.10
 ARG TARGETARCH
 RUN set -eux; \
     case "${TARGETARCH}" in \
-      amd64) DA=x86_64;  DSUM=96d071a7efe3104f3aab665ea4cfd7be8268a9b0e1ecdb4648b0108da91dd909 ;; \
-      arm64) DA=aarch64; DSUM=038787cef2029b4c8260abfea17bbfd7b7af2d62e023d4d629d0006848c36df1 ;; \
+      amd64) DA=x86_64;  DSUM=8ce63c0f2940d01c56d01c24669876398f2308ace98791f0648e882e09cb2b63 ;; \
+      arm64) DA=aarch64; DSUM=1bd35139f9c0834e9b79d251584109cbe645954262f6378de313dae527d98e2c ;; \
       *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
     esac; \
     curl -fL "https://github.com/denoland/deno/releases/download/${DENO_VERSION}/deno-${DA}-unknown-linux-gnu.zip" -o /tmp/deno.zip; \
